@@ -1,0 +1,24 @@
+{
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/config.schema.json",
+  "grammars": [
+    {
+      "name": "eure",
+      "scope": "source.eure",
+      "file-types": ["eure"],
+      "highlights": "queries/highlights.scm",
+      "injections": "queries/injections.scm"
+    }
+  ],
+  "metadata": {
+    "version": "0.1.7",
+    "license": "MIT OR Apache-2.0",
+    "description": "Tree-sitter grammar for the Eure data format language",
+    "homepage": "https://eure.dev",
+    "repository": "https://github.com/Hihaheho/tree-sitter-eure",
+    "authors": [
+      {
+        "name": "Ryo Hirayama"
+      }
+    ]
+  }
+}

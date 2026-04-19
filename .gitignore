@@ -3,6 +3,7 @@
 
 !.gitignore
 !grammar.js
+!tree-sitter.json
 !package.json
 !Cargo.toml
 !bindings/rust/*.rs
