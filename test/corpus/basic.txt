@@ -1,0 +1,348 @@
+================================================================================
+Comments
+================================================================================
+
+// line comment
+/* block comment */
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (comment)
+  (block_comment))
+
+================================================================================
+Simple value bindings
+================================================================================
+
+name = "Alice"
+count = 42
+active = true
+nothing = null
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (binding
+    (key_path (key_segment (key_identifier (identifier))))
+    (strings (string (escaped_string))))
+  (binding
+    (key_path (key_segment (key_identifier (identifier))))
+    (number (integer)))
+  (binding
+    (key_path (key_segment (key_identifier (identifier))))
+    (boolean))
+  (binding
+    (key_path (key_segment (key_identifier (identifier))))
+    (null)))
+
+================================================================================
+Float and special numbers
+================================================================================
+
+ratio = 3.14
+pos_inf = Inf
+not_num = NaN
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (binding
+    (key_path (key_segment (key_identifier (identifier))))
+    (number (float)))
+  (binding
+    (key_path (key_segment (key_identifier (identifier))))
+    (number (inf)))
+  (binding
+    (key_path (key_segment (key_identifier (identifier))))
+    (number (nan))))
+
+================================================================================
+Text binding
+================================================================================
+
+description: This is a text value
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (binding
+    (key_path (key_segment (key_identifier (identifier))))
+    (text_content)))
+
+================================================================================
+Dotted key path
+================================================================================
+
+a.b.c = "nested"
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (binding
+    (key_path
+      (key_segment (key_identifier (identifier)))
+      (key_segment (key_identifier (identifier)))
+      (key_segment (key_identifier (identifier))))
+    (strings (string (escaped_string)))))
+
+================================================================================
+Extension key
+================================================================================
+
+$variant = "option-a"
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (binding
+    (key_path (key_segment (extension_key (identifier))))
+    (strings (string (escaped_string)))))
+
+================================================================================
+Section with block body
+================================================================================
+
+@ config {
+  host = "localhost"
+  port = 8080
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (section
+    (key_path (key_segment (key_identifier (identifier))))
+    (binding
+      (key_path (key_segment (key_identifier (identifier))))
+      (strings (string (escaped_string))))
+    (binding
+      (key_path (key_segment (key_identifier (identifier))))
+      (number (integer)))))
+
+================================================================================
+Section with flat body
+================================================================================
+
+@ meta
+version = "1.0"
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (section
+    (key_path (key_segment (key_identifier (identifier))))
+    (binding
+      (key_path (key_segment (key_identifier (identifier))))
+      (strings (string (escaped_string))))))
+
+================================================================================
+Array
+================================================================================
+
+items = [1, 2, 3]
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (binding
+    (key_path (key_segment (key_identifier (identifier))))
+    (array
+      (number (integer))
+      (number (integer))
+      (number (integer)))))
+
+================================================================================
+Object with map entries
+================================================================================
+
+map = { "a" => 1, "b" => 2 }
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (binding
+    (key_path (key_segment (key_identifier (identifier))))
+    (object
+      (key_path (key_segment (string (escaped_string))))
+      (number (integer))
+      (key_path (key_segment (string (escaped_string))))
+      (number (integer)))))
+
+================================================================================
+Array marker
+================================================================================
+
+@ items[]
+name = "first"
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (section
+    (key_path
+      (key_segment (key_identifier (identifier)))
+      (array_marker))
+    (binding
+      (key_path (key_segment (key_identifier (identifier))))
+      (strings (string (escaped_string))))))
+
+================================================================================
+Hole value
+================================================================================
+
+placeholder = !todo
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (binding
+    (key_path (key_segment (key_identifier (identifier))))
+    (hole)))
+
+================================================================================
+String continuation
+================================================================================
+
+long = "hello " \
+       "world"
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (binding
+    (key_path (key_segment (key_identifier (identifier))))
+    (strings
+      (string (escaped_string))
+      (string (escaped_string)))))
+
+================================================================================
+Literal string
+================================================================================
+
+path = 'C:\Users\Name'
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (binding
+    (key_path (key_segment (key_identifier (identifier))))
+    (strings (string (literal_string)))))
+
+================================================================================
+Keywords as keys
+================================================================================
+
+true = "keyword key"
+false = 0
+null = null
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (binding
+    (key_path (key_segment (key_identifier (identifier))))
+    (strings (string (escaped_string))))
+  (binding
+    (key_path (key_segment (key_identifier (identifier))))
+    (number (integer)))
+  (binding
+    (key_path (key_segment (key_identifier (identifier))))
+    (null)))
+
+================================================================================
+Tuple
+================================================================================
+
+point = (1, 2, 3)
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (binding
+    (key_path (key_segment (key_identifier (identifier))))
+    (tuple
+      (number (integer))
+      (number (integer))
+      (number (integer)))))
+
+================================================================================
+Section binding (nested document)
+================================================================================
+
+server {
+  host = "localhost"
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (binding
+    (key_path (key_segment (key_identifier (identifier))))
+    (section_binding
+      (binding
+        (key_path (key_segment (key_identifier (identifier))))
+        (strings (string (escaped_string)))))))
+
+================================================================================
+Inline code
+================================================================================
+
+snippet = rust`println!("hello")`
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (binding
+    (key_path (key_segment (key_identifier (identifier))))
+    (inline_code (inline_code_simple))))
+
+================================================================================
+Code block without language
+================================================================================
+
+snippet = ```
+hello world
+```
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (binding
+    (key_path (key_segment (key_identifier (identifier))))
+    (code_block (code_block_3
+      (code_block_fence)
+      (code_block_content)
+      (code_block_fence)))))
+
+================================================================================
+Code block with language
+================================================================================
+
+snippet = ```rust
+fn main() {}
+```
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (binding
+    (key_path (key_segment (key_identifier (identifier))))
+    (code_block (code_block_3
+      (code_block_fence)
+      (code_block_lang)
+      (code_block_content)
+      (code_block_fence)))))
+
+================================================================================
+Delimited literal string
+================================================================================
+
+path = <'C:\Users\Name'>
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (binding
+    (key_path (key_segment (key_identifier (identifier))))
+    (strings (string (delim_string_1)))))

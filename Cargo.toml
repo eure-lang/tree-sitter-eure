@@ -1,0 +1,27 @@
+[package]
+name = "tree-sitter-eure"
+version = "0.1.7"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/Hihaheho/tree-sitter-eure"
+homepage = "https://eure.dev"
+description = "Tree-sitter grammar for the Eure data format language"
+build = "bindings/rust/build.rs"
+include = [
+  "bindings/rust/*",
+  "grammar.js",
+  "queries/*",
+  "src/*",
+]
+
+[lib]
+path = "bindings/rust/lib.rs"
+
+[dependencies]
+tree-sitter-language = "0.1"
+
+[dev-dependencies]
+tree-sitter = "0.24"
+
+[build-dependencies]
+cc = "1"

@@ -1,0 +1,13 @@
+*
+!*/
+
+!.gitignore
+!grammar.js
+!package.json
+!Cargo.toml
+!bindings/rust/*.rs
+!bindings/rust/*.toml
+!queries/*.scm
+!src/*.c
+!src/**/*.h
+!test/corpus/*.txt
