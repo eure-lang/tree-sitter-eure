@@ -1,7 +1,5 @@
 #include "tree_sitter/parser.h"
 #include <stdbool.h>
-#include <string.h>
-#include <ctype.h>
 
 // Must match the order of externals in grammar.js
 typedef enum {
@@ -183,10 +181,10 @@ bool tree_sitter_eure_external_scanner_scan(
   // line as the opening fence. Produced before content so it has priority.
   if (valid_symbols[CODE_BLOCK_LANG]) {
     int32_t c = lexer->lookahead;
-    if (isalnum(c) || c == '_' || c == '-') {
+    if (((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9')) || c == '_' || c == '-') {
       while (!lexer->eof(lexer)) {
         c = lexer->lookahead;
-        if (!isalnum(c) && c != '_' && c != '-') break;
+        if (!((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9')) && c != '_' && c != '-') break;
         lexer->advance(lexer, false);
       }
       lexer->mark_end(lexer);
